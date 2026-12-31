@@ -1,0 +1,75 @@
+{
+  "src-tauri/tauri.conf.json": [
+    {
+      "id": "notebook-1798616740888_rov4c4fb5",
+      "filePath": "src-tauri/tauri.conf.json",
+      "note": "`bundle.active=false` — no NSIS/installer packaging; only a standalone portable exe is produced.",
+      "createdAt": "2026-12-30T15:45:40.888",
+      "updatedAt": "2026-12-30T15:45:40.888"
+    },
+    {
+      "id": "notebook-1798616740888_nrnbje1nj",
+      "filePath": "src-tauri/tauri.conf.json",
+      "note": "`mainBinaryName: \"AiChat\"` makes tauri-cli rename the cargo binary so the release artifact is `AiChat.exe`; `.github/workflows/release-desktop.yml` accepts either AiChat.exe or aichat.exe when packaging.",
+      "createdAt": "2026-12-30T15:45:40.888",
+      "updatedAt": "2026-12-30T15:45:40.888"
+    },
+    {
+      "id": "notebook-1798616740888_lh68cdxgp",
+      "filePath": "src-tauri/tauri.conf.json",
+      "note": "Portable mode relies on Tauri v2 `app.appDirectoriesOverride: \"data\"` — resolves app_local_data_dir/app_data_dir to `<exe dir>/data`, which is also the WebView2 user-data dir on Windows. Do not set a window-level `dataDirectory`, since it is NOT affected by the override.",
+      "createdAt": "2026-12-30T15:45:40.888",
+      "updatedAt": "2026-12-30T15:45:40.888"
+    }
+  ],
+  "src-tauri/Cargo.toml": [
+    {
+      "id": "notebook-1798620999323_y3h0xx26n",
+      "filePath": "src-tauri/Cargo.toml",
+      "note": "rust edition 2024 + reqwest 0.13（特性名为 rustls，原 rustls-tls 已移除；TLS 后端为 aws-lc-rs + 系统证书库，Windows CI 需 AWS_LC_SYS_PREBUILT_NASM=1 以避免依赖本机 NASM）、sha2 0.11、winreg 0.56（仅用于读取注册表：HKLM CurrentBuildNumber 和 HKCU Internet Settings 系统代理，无写入）。lib.rs 中 Windows 的 extern 块在 edition 2024 下必须写 unsafe extern。",
+      "createdAt": "2026-12-30T16:56:39.323",
+      "updatedAt": "2026-12-30T16:56:39.323"
+    }
+  ],
+  "src/lib/api.ts": [
+    {
+      "id": "notebook-1798782634974_75d8psdu8",
+      "filePath": "src/lib/api.ts",
+      "note": "parseErrorResponse 的 401/403/404/429 提示面向 AI 模型接口，不能用于 GitHub 更新检查等外部接口；checkGithubUpdate 使用独立的 parseGithubUpdateError，通过 x-ratelimit 逻辑区分 GitHub 未登录限流（403 rate limit）与普通拒绝访问。",
+      "createdAt": "2027-01-01T13:50:34.974",
+      "updatedAt": "2027-01-01T13:50:34.974"
+    },
+    {
+      "id": "notebook-1798702224839_vjcda9peu",
+      "filePath": "src/lib/api.ts",
+      "note": "isUnsupportedParamError 的参数降级列表同时服务 Chat 与 Responses；修改时需保持两个协议共享该列表。",
+      "createdAt": "2026-12-31T15:30:24.839",
+      "updatedAt": "2026-12-31T15:30:24.839"
+    },
+    {
+      "id": "notebook-1798702224839_36nyqvzr7",
+      "filePath": "src/lib/api.ts",
+      "note": "ApiProtocol 取值：openai（/chat/completions）、openai-responses（/responses）、anthropic、gemini；openai-responses 由 streamOpenAIResponses 处理：input 用 input_text/input_image，systemPrompt 放 instructions，max_tokens→max_output_tokens，流事件解析 output_text.delta / reasoning_summary_text.delta / response.completed 等。",
+      "createdAt": "2026-12-31T15:30:24.839",
+      "updatedAt": "2026-12-31T15:30:24.839"
+    }
+  ],
+  "src/lib/components/App.svelte": [
+    {
+      "id": "notebook-1798706500748_zd2nf65hq",
+      "filePath": "src/lib/components/App.svelte",
+      "note": "静默更新检查由 settings.autoCheckUpdate（默认 false）通过 $effect 控制：开启后延迟 2.5s 首次检查并每 6 小时轮询，关闭时自动清理定时器；开关切换即时生效。",
+      "createdAt": "2026-12-31T16:41:40.748",
+      "updatedAt": "2026-12-31T16:41:40.748"
+    }
+  ],
+  "src/app.css": [
+    {
+      "id": "notebook-1798707351589_a3ebfl7ij",
+      "filePath": "src/app.css",
+      "note": "flowbite-svelte 2.x 组件类来自 node_modules JS 主题文件（如 dist/forms/toggle/theme.js），必须用 @source 指向该路径，原来 '../../node_modules/...' 从 src/ 解析错误导致 Toggle 无样式（只剩文字）。另需在 @theme 提供 --color-brand / --color-brand-soft / --color-neutral-quaternary / --color-buffer / --color-heading 等 flowbite token，否则 Toggle 轨道无背景。当前只扫描 toggle + label 两个 theme.js 控制体积。",
+      "createdAt": "2026-12-31T16:55:51.589",
+      "updatedAt": "2026-12-31T16:55:51.589"
+    }
+  ]
+}
