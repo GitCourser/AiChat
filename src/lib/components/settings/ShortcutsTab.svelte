@@ -92,7 +92,7 @@
   }
 </script>
 
-<div class="max-w-xl space-y-5">
+<div class="max-w-2xl space-y-5">
   <section
     class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3.5"
     style="background-color: var(--bg-elevated); border-color: var(--border-subtle);"

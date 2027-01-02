@@ -11,7 +11,7 @@
   let accentKeys = $derived(Object.keys(ACCENT_PALETTES) as AccentColor[]);
 </script>
 
-<div class="max-w-xl space-y-5">
+<div class="max-w-2xl space-y-5">
   <section class="space-y-3">
     <h3 class="text-xs font-semibold tracking-wide uppercase" style="color: var(--text-muted);">
       {t.secThemeLayout}

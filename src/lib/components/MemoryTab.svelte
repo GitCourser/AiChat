@@ -118,7 +118,7 @@
           <span>助手专属记忆</span>
         </div>
         <p class="mt-0.5 text-xs" style="color: var(--text-muted);">
-          仅在使用对应助手预设时生效，避免不同角色记忆串台
+          同一助手的所有对话共享，不同助手之间互相隔离
         </p>
       </div>
       <Toggle

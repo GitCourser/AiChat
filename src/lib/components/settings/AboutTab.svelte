@@ -54,7 +54,7 @@
   }
 </script>
 
-<div class="max-w-xl space-y-5">
+<div class="max-w-2xl space-y-5">
   <div
     class="flex flex-col items-center rounded-2xl border px-6 py-7 text-center"
     style="background-color: var(--bg-elevated); border-color: var(--border-subtle);"

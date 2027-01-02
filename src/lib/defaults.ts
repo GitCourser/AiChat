@@ -280,8 +280,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
     customAuthHeader: "bearer",
   },
   memory: {
-    globalEnabled: true,
-    assistantEnabled: true,
+    globalEnabled: false,
+    assistantEnabled: false,
   },
   privacy: {
     enabled: true,

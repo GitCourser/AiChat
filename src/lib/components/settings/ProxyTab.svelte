@@ -204,7 +204,7 @@
   }
 </script>
 
-<div class="max-w-xl space-y-5">
+<div class="max-w-2xl space-y-5">
     <section class="space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-xs font-semibold tracking-wide uppercase" style="color: var(--text-muted);">

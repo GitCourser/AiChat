@@ -293,6 +293,7 @@
   $effect(() => {
     const el = textareaEl;
     if (!el) return;
+    void text;
     el.style.height = 'auto';
     el.style.height = `${Math.min(el.scrollHeight, 220)}px`;
   });
@@ -890,7 +891,7 @@
                 <div class="min-w-0">
                   <div class="text-xs font-medium">助手专属记忆</div>
                   <div class="text-[10.5px]" style="color: var(--text-muted);">
-                    仅在当前助手对话中生效
+                    同一助手的所有对话共享
                   </div>
                 </div>
                 <Toggle

@@ -1,8 +1,8 @@
 import type { MemoryItem, MemorySettings } from '../types';
 
 export const DEFAULT_MEMORY_SETTINGS: MemorySettings = {
-  globalEnabled: true,
-  assistantEnabled: true,
+  globalEnabled: false,
+  assistantEnabled: false,
 };
 
 export function getActiveMemories(

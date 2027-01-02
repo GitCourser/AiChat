@@ -65,6 +65,13 @@
   ],
   "src/app.css": [
     {
+      "id": "notebook-1798860397104_94bgbyjkt",
+      "filePath": "src/app.css",
+      "note": "不要引入 flowbite/plugin：它会注入全局表单 base 样式（border-width 1px、border-radius 0、padding），使侧边栏搜索框、Composer textarea 等所有 input/textarea 出现多余外框。flowbite-svelte 的 Toggle/Label 样式仅依赖 theme.js 中的 class 与 @theme 中的 --color-brand 等 token，不需要该插件。",
+      "createdAt": "2027-01-02T11:26:37.104",
+      "updatedAt": "2027-01-02T11:26:37.104"
+    },
+    {
       "id": "notebook-1798707351589_a3ebfl7ij",
       "filePath": "src/app.css",
       "note": "flowbite-svelte 2.x 组件类来自 node_modules JS 主题文件（如 dist/forms/toggle/theme.js），必须用 @source 指向该路径，原来 '../../node_modules/...' 从 src/ 解析错误导致 Toggle 无样式（只剩文字）。另需在 @theme 提供 --color-brand / --color-brand-soft / --color-neutral-quaternary / --color-buffer / --color-heading 等 flowbite token，否则 Toggle 轨道无背景。当前只扫描 toggle + label 两个 theme.js 控制体积。",
