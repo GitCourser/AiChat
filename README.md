@@ -100,6 +100,8 @@ npm install
 npm run tauri build
 ```
 
+> 版本发布：执行 `npm version patch`（或 `minor` / `major`）会更新 `package.json`、`package-lock.json`、`src-tauri/Cargo.toml` 与 `src-tauri/Cargo.lock`，但不会自动提交或打 tag；确认变更后手动提交，并创建 `v<版本号>` tag 以触发发布工作流。前端界面和 Tauri 应用版本都从 `package.json` 读取。
+
 > Debian 必备包: pkg-config libglib2.0-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-1
 
 ---

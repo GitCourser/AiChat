@@ -78,5 +78,14 @@
       "createdAt": "2026-12-31T16:55:51.589",
       "updatedAt": "2026-12-31T16:55:51.589"
     }
+  ],
+  "src/lib/defaults.ts": [
+    {
+      "id": "notebook-1798867234827_8rhkhdyc5",
+      "filePath": "src/lib/defaults.ts",
+      "note": "应用版本以 package.json 为唯一来源：defaults.ts 的 APP_VERSION 直接 re-export package.json 的 version；tauri.conf.json 的 version 指向 ../package.json；npm version 通过 scripts/sync-version.mjs 同步 src-tauri/Cargo.toml。发布只需执行 npm version patch/minor/major。",
+      "createdAt": "2027-01-02T13:20:34.827",
+      "updatedAt": "2027-01-02T13:25:30.662"
+    }
   ]
 }

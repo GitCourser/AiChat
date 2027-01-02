@@ -1,5 +1,6 @@
 [package]
 name = "aichat"
+# 应用版本以 package.json 为准，由 npm version 自动同步
 version = "0.1.1"
 description = "AiChat — a calm, portable, local-first multi-model AI chat client"
 authors = ["AiChat Contributors"]

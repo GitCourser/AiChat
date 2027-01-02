@@ -45,7 +45,7 @@ export const REASONING_LEVELS: Array<{
   },
 ];
 
-export const APP_VERSION = "0.1.0";
+export { version as APP_VERSION } from "../../package.json";
 export const OFFICIAL_GITHUB_REPO = "GitCourser/AiChat";
 
 export const ACCENT_PALETTES: Record<
